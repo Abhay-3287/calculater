@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="page-header">
+        <h1>Calculator App</h1>
+        <p>Use the calculator below for quick arithmetic calculations.</p>
+    </header>
+    <main class="container">
+        <article class="featured-card">
+            <img src="{{ url_for('static', filename='L1.jpg') }}" alt="Calculator">
+        </article>
+
+        <section class="calculator" aria-label="Calculator">
+            <form method="POST" action="{{ url_for('calculate') }}">
+                <input
+                    type="text"
+                    id="display"
+                    name="expression"
+                    value="{{ expression }}"
+                    autocomplete="off"
+                    inputmode="decimal"
+                    aria-label="Calculator display"
+                >
+
+                <div class="grid">
+                    <button type="button" onclick="add('7')">7</button>
+                    <button type="button" onclick="add('8')">8</button>
+                    <button type="button" onclick="add('9')">9</button>
+                    <button class="operator" type="button" onclick="add('/')">&divide;</button>
+
+                    <button type="button" onclick="add('4')">4</button>
+                    <button type="button" onclick="add('5')">5</button>
+                    <button type="button" onclick="add('6')">6</button>
+                    <button class="operator" type="button" onclick="add('*')">&times;</button>
+
+                    <button type="button" onclick="add('1')">1</button>
+                    <button type="button" onclick="add('2')">2</button>
+                    <button type="button" onclick="add('3')">3</button>
+                    <button class="operator" type="button" onclick="add('-')">&minus;</button>
+
+                    <button type="button" onclick="add('0')">0</button>
+                    <button type="button" onclick="add('.')">.</button>
+                    <button type="button" onclick="clearDisplay()">C</button>
+                    <button class="operator" type="button" onclick="add('+')">+</button>
+                </div>
+
+                <button class="equal" type="submit">=</button>
+            </form>
+
+            {% if result is not none %}
+                <div class="result" role="status">
+                    Result: {{ result }}
+                </div>
+            {% endif %}
+        </section>
+    </main>
+
+    <script>
+        function add(value) {
+            const display = document.getElementById("display");
+            display.value += value;
+            display.focus();
+        }
+
+        function clearDisplay() {
+            const display = document.getElementById("display");
+            display.value = "";
+            display.focus();
+        }
+    </script>
+</body>
+</html>
